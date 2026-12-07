@@ -12,13 +12,16 @@ export function registerProbotApp(app: Probot) {
         number: issue.number,
         title: issue.title,
         body: issue.body ?? '',
-        labels: issue.labels?.map((l) => l.name) ?? [],
-        author: issue.user.login,
+        labels:
+          issue.labels?.map((l: { name?: string } | string) =>
+            typeof l === 'string' ? l : l.name ?? ''
+          ) ?? [],
+        author: issue.user?.login ?? 'unknown',
         createdAt: issue.created_at,
         updatedAt: issue.updated_at,
         assignees: issue.assignees?.map((a) => a.login) ?? [],
         commentsCount: issue.comments,
-        state: issue.state === 'closed' ? 'closed' : 'open'
+        state: 'open'
       },
       addLabels: async (labels) => {
         await context.octokit.issues.addLabels(context.issue({ labels }));
@@ -38,14 +41,15 @@ export function registerProbotApp(app: Probot) {
         number: pr.number,
         title: pr.title,
         body: pr.body ?? '',
-        author: pr.user.login,
+        author: pr.user?.login ?? 'unknown',
         authorAssociation: (pr.author_association as any) ?? 'NONE',
         createdAt: pr.created_at,
         updatedAt: pr.updated_at,
         mergedAt: pr.merged_at ?? null,
         firstReviewAt: null,
-        state: pr.state === 'closed' ? 'closed' : 'open',
-        reviewers: pr.requested_reviewers?.map((r) => r.login) ?? []
+        state: 'open',
+        reviewers:
+          pr.requested_reviewers?.map((r) => ('login' in r ? r.login : r.slug)) ?? []
       },
       createComment: async (body) => {
         await context.octokit.issues.createComment(context.issue({ body }));
