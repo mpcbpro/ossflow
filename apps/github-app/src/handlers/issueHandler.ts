@@ -17,7 +17,7 @@ export async function handleIssueOpened(ctx: IssueHandlerContext) {
       `🌊 **OSSFlow Issue Analysis**\n\n` +
       `- **Difficulty**: \`${result.difficulty}\`\n` +
       `- **Category**: \`${result.category}\`\n` +
-      `- **Recommended Labels**: ${result.recommendedLabels.map((l) => `\`${l}\``).join(', ')}\n\n` +
+      `- **Recommended Labels**: ${result.recommendedLabels.map((l: string) => `\`${l}\``).join(', ')}\n\n` +
       `This issue looks great for first-time contributors! Feel free to comment if you'd like to work on it.`
     );
   }
