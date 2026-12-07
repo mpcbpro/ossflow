@@ -1,0 +1,17 @@
+{
+  "name": "@ossflow/github-app",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --watch dist/index.js",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@ossflow/core": "workspace:*",
+    "@ossflow/github": "workspace:*",
+    "fastify": "^5.0.0",
+    "probot": "^13.3.6"
+  }
+}

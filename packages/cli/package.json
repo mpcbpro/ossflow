@@ -1,0 +1,16 @@
+{
+  "name": "@ossflow/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "ossflow": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@ossflow/core": "workspace:*",
+    "@ossflow/sdk": "workspace:*"
+  }
+}

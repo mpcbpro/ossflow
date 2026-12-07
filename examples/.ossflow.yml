@@ -1,0 +1,26 @@
+classifier:
+  enabled: true
+  autoLabel: true
+  minConfidence: 0.65
+
+onboarding:
+  enabled: true
+  welcomeMessage: |
+    Welcome to OSSFlow! 🎉
+
+    Thank you for your first contribution!
+
+    Before submitting:
+    ✓ Read CONTRIBUTING.md
+    ✓ Run the test suite
+    ✓ Follow our coding conventions
+
+    Our maintainers will review your PR.
+
+    Happy contributing!
+
+stale:
+  enabled: true
+  issueInactiveDays: 30
+  prReviewWaitDays: 14
+  autoClose: false
